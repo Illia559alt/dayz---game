@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ru"><head>
-<meta name="mk-version" content="4"><meta charset="utf-8">
+<meta name="mk-version" content="5"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Мёртвый квартал</title>
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Special+Elite&display=swap" rel="stylesheet">
@@ -130,19 +130,100 @@ input{user-select:text;-webkit-user-select:text}
 .xpbar{height:10px;background:#23262c;margin:0 0 6px;border:1px solid #34332d}.xpbar i{display:block;height:100%;background:var(--amber);width:0}
 .srow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 12px;background:#1b1e23;border:1px solid #34332d;margin-bottom:8px}.srow small{color:var(--dim)}.pips{color:var(--amber);letter-spacing:3px;font-size:14px}
 .lob #lobst{min-height:1.4em}
+/* ===== ИНТЕРФЕЙС «DAYZ TOWN SIEGE» ===== */
+.ui{background:radial-gradient(ellipse at 28% 45%,rgba(8,8,8,.4),rgba(0,0,0,.86));backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}
+.ui,.ui button,.ui input,.ui label,.ui small,.ui p,.ui div{font-family:Oswald,Impact,sans-serif;text-transform:uppercase}
+.btn{background:linear-gradient(#3e4144,#222426);border:2px solid #55585b;box-shadow:inset 0 1px 0 #6a6d70,0 2px 6px #0008;text-shadow:0 2px 3px #000}
+.btn:hover{border-color:var(--amber);color:#f0b440;box-shadow:0 0 12px rgba(217,153,43,.5)}
+.big{background:var(--amber);color:#14110a;text-shadow:none}
+.panel{background:linear-gradient(#222426,#141517);border:3px solid #4b4e51;outline:2px solid #0a0a0a;box-shadow:inset 0 0 0 2px #2b2d2f,0 20px 60px #000d}
+.mbt{display:block;width:300px;max-width:84vw;box-sizing:border-box;padding:11px 16px;font:600 22px Oswald,Impact,sans-serif;letter-spacing:1px;text-align:center;color:#d9d4c5;background:linear-gradient(#45484b,#25272a 55%,#1b1c1e);border:2px solid #5a5d60;box-shadow:inset 0 1px 0 #7a7d80,inset 0 -2px 0 #101112,0 3px 8px #000a;text-shadow:0 2px 3px #000;cursor:pointer;text-transform:uppercase}
+.mbt small{display:block;font-size:12px;letter-spacing:2px;color:#d9992b;margin-top:-2px}
+.mbt:hover,.mbt:focus{color:#f0b440;border-color:var(--amber);box-shadow:inset 0 1px 0 #7a7d80,0 0 14px rgba(217,153,43,.6),0 3px 8px #000a;outline:none}
+.mbt:disabled{opacity:.45;cursor:default;color:#9a9a92;border-color:#4a4d50;box-shadow:none}
+.mbt.sm{width:auto;min-width:120px;font-size:17px;padding:7px 16px}
+.frame{position:relative;background:linear-gradient(#222426,#141517);border:3px solid #4b4e51;outline:2px solid #0a0a0a;box-shadow:inset 0 0 0 2px #2b2d2f,0 20px 60px #000d;padding:14px;box-sizing:border-box;max-height:96vh;overflow:auto}
+.frame::before,.frame::after{content:'';position:absolute;top:5px;width:8px;height:8px;border-radius:50%;background:radial-gradient(#9a9d9f,#3a3c3e);box-shadow:0 0 0 1px #0008}
+.frame::before{left:5px}.frame::after{right:5px}
+.mainm{justify-content:flex-start;align-items:flex-start}
+.mainm .logo{position:absolute;left:min(42vw,calc(100vw - 520px));top:2vh;width:min(520px,52vw);filter:drop-shadow(0 6px 14px #000)}
+.mcol{position:absolute;left:clamp(16px,5vw,80px);top:max(24vh,120px);display:flex;flex-direction:column;gap:10px}
+.mmsg{position:absolute;left:clamp(16px,5vw,80px);bottom:6vh;margin:0;color:var(--amber);min-height:1.3em;font-size:16px;letter-spacing:1px}
+.pcard{position:absolute;left:min(48vw,calc(100vw - 330px));bottom:10vh;display:flex;align-items:center;gap:12px;padding:10px 16px;background:linear-gradient(#17191b,#0e0f10);border:3px solid #4b4e51;outline:2px solid #0a0a0a;cursor:pointer;min-width:230px}
+.pcard:hover{border-color:var(--amber)}
+.pcard .meav{width:58px;height:58px}
+.pcard .mei b{font:700 24px Oswald,Impact,sans-serif;color:#f1ece0;letter-spacing:1px}
+.pcard .mei small{font:500 15px Oswald,Impact,sans-serif;color:#e9e3d3;letter-spacing:.5px;line-height:1.25}
+.tbs{display:flex;gap:3px;margin:-14px -14px 12px;padding:6px 6px 0;background:#0e0f10}
+.tb{flex:1;font:600 19px Oswald,Impact,sans-serif;letter-spacing:1px;padding:9px 12px;background:linear-gradient(#34373a,#1d1f21);color:#b9b4a6;border:2px solid #4b4e51;border-bottom:none;cursor:pointer;text-transform:uppercase}
+.tb.on{background:linear-gradient(#4a4d51,#2c2e31);color:#fff;border-color:#6b6e72}.tb:hover{color:#f0b440}
+.shopf{width:min(860px,96vw)}.shbody{display:flex;gap:14px;min-height:320px}
+.shprev{width:210px;flex:none;background:#0e0f10;border:2px solid #3a3d40;padding:6px;display:flex;flex-direction:column;align-items:center;gap:6px}
+.shprev canvas{width:100%;display:block;background:#17191b}
+.shcoin{display:flex;align-items:center;gap:8px;font:700 22px Oswald,Impact,sans-serif;color:#e0b04a}
+.shlist{flex:1;display:flex;flex-direction:column;gap:8px;min-width:0}
+.li{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;background:linear-gradient(#26292c,#1a1c1e);border:2px solid #3b3e41;cursor:pointer}
+.li b{font:600 24px Oswald,Impact,sans-serif;color:#e6e1d2;letter-spacing:1px;display:block}.li small{color:#9a968a;font-size:14px}
+.li .pr{font:700 22px Oswald,Impact,sans-serif;color:#e0a02b}
+.li.on{border-color:#3ea84a;box-shadow:inset 0 0 14px rgba(62,168,74,.35)}.li.on small,.li.on .ok{color:#4fe063}
+.li.lock{border-color:#8a2c22;background:linear-gradient(#34201d,#201312)}.li.lock .pr{color:#e0603a}
+.li .tag{display:inline-block;padding:1px 12px;background:#2f8f3f;color:#e8ffe8;font:700 15px Oswald,Impact,sans-serif;letter-spacing:1px}
+.li .rt{display:flex;align-items:center;gap:12px;text-align:right}
+.li:hover:not(.on){border-color:var(--amber)}
+.shfoot{display:flex;align-items:center;justify-content:flex-end;gap:14px;margin-top:12px}.shfoot b{font:700 26px Oswald,Impact,sans-serif;color:#e0a02b;margin-right:auto}
+.setf{width:min(640px,96vw)}.tpane{display:none;background:#0e0f10;border:2px solid #34373a;padding:14px 18px;min-height:250px}.tpane.on{display:block}
+.srw{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:7px 0;color:#d9d4c5;font:500 19px Oswald,Impact,sans-serif;letter-spacing:1px}
+.srw>span{flex:1}.srw small{display:block;color:#8b8676;font-size:12px;letter-spacing:.5px}
+.sel{flex:1.3;display:flex;align-items:center;justify-content:space-between;gap:6px}.sel b{flex:1;text-align:center;font:600 18px Oswald,Impact,sans-serif;color:#e6e1d2}
+.ar{width:34px;height:34px;font:700 24px Oswald,Impact,sans-serif;line-height:1;background:transparent;color:#cfc9b8;border:none;cursor:pointer}.ar:hover{color:var(--amber)}
+.srw input[type=range]{flex:1.3}
+input[type=range].amb{-webkit-appearance:none;appearance:none;height:12px;background:linear-gradient(#0b0b0c,#222);border:1px solid #444;border-radius:7px;outline:none;accent-color:#d9992b}
+input[type=range].amb::-webkit-slider-runnable-track{height:12px;background:linear-gradient(#f0b440,#c8841a);border-radius:7px;border:1px solid #6a4a10}
+input[type=range].amb::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:20px;margin-top:-5px;background:linear-gradient(#e8e8e8,#8a8a8a);border:1px solid #222;border-radius:3px}
+.sw2{appearance:none;-webkit-appearance:none;width:54px!important;height:28px;border-radius:14px;background:#3a3a34;position:relative;cursor:pointer;flex:none;transition:background .15s;border:1px solid #55524a}
+.sw2::after{content:'';position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#bbb;transition:left .15s}
+.sw2:checked{background:var(--amber)}.sw2:checked::after{left:29px;background:#111}
+.setfoot{display:flex;justify-content:space-between;gap:10px;margin-top:14px}
+.mpf{width:min(920px,96vw);display:grid;grid-template-columns:1.1fr 1fr;gap:14px}
+.mpl,.mpr{background:#0e0f10;border:2px solid #34373a;padding:10px;min-width:0}
+.mph{font:700 22px Oswald,Impact,sans-serif;letter-spacing:2px;text-align:center;padding:6px;margin-bottom:8px;background:linear-gradient(#3a3d40,#25272a);border:2px solid #4b4e51;color:#e6e1d2}
+.roomlist{display:flex;flex-direction:column;gap:6px;margin-bottom:10px;max-height:190px;overflow:auto}
+.room{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 10px;background:linear-gradient(#26292c,#1a1c1e);border:2px solid #3b3e41;cursor:pointer}
+.room:hover{border-color:var(--amber)}.room b{font:600 19px Oswald,Impact,sans-serif;color:#e6e1d2;display:block}.room small{color:#8d9a8d;font-size:13px}
+.rinfo{text-align:right}.bars{display:inline-flex;gap:2px;align-items:flex-end;height:14px;margin-right:6px}.bars i{width:4px;background:#2d3a2d}.bars i:nth-child(1){height:5px}.bars i:nth-child(2){height:9px}.bars i:nth-child(3){height:14px}
+.bars.b1 i:nth-child(1),.bars.b2 i:nth-child(-n+2),.bars.b3 i{background:#4fe063}
+.inp2{box-sizing:border-box;width:100%;padding:8px 10px;margin-bottom:6px;background:#0a0b0c;color:#e6e1d2;border:2px solid #3b3e41;font:500 16px Oswald,Impact,sans-serif;letter-spacing:1px;text-transform:none}
+.rwx{display:flex;gap:8px;margin-bottom:8px}.rwx .inp2{margin:0;flex:1}
+.fr{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px;color:#d9d4c5;font:500 18px Oswald,Impact,sans-serif;letter-spacing:1px}
+.fr label{flex:1}.fr .inp2{flex:1.2;margin:0}.chip{padding:5px 14px;background:#1a1c1e;border:2px solid #3b3e41;color:#9a968a;font:600 16px Oswald,Impact,sans-serif}.chip.on{border-color:var(--amber);color:#f0b440}
+.lst{min-height:2.4em;color:var(--amber);font-size:14px;letter-spacing:.5px;margin:4px 0 8px}
+.mpfoot{grid-column:1/-1;display:flex;justify-content:space-between}
+.mpf .prow{margin:0 0 8px;padding:8px 10px;background:#1b1e23;border:1px solid #34332d}
+.mpf .s{margin:0 0 8px;color:#8b8676;font-size:14px}
+.mpf #lobf .s,.mpf #lobl .s{margin:0 0 6px}
+@media(max-width:760px){.mpf{grid-template-columns:1fr}.shbody{flex-direction:column}.shprev{width:auto}.mainm .logo{display:none}.pcard{left:16px;bottom:12vh}}
 </style></head><body>
 <canvas id="c"></canvas>
 
-<div id="menu" class="ov side"><div class="mside"><div class="stripe"></div>
-<h1>МЁРТВЫЙ<br>КВАРТАЛ</h1><div id="me" class="me" title="Открыть профиль"><div class="meav" id="meAv"></div><div class="mei"><b id="meNick"></b><small id="meLv"></small><small>ID: <span id="meId"></span></small></div></div><p class="s">Город пал. Продержись, сколько сможешь.</p>
-<div class="mbtns"><button class="btn big" id="play">ИГРАТЬ</button><button class="btn big2" id="wpb">ОРУЖИЕ</button><button class="btn big2" id="frb">ДРУЗЬЯ</button><button class="btn big2" id="skb">СКИНЫ</button><button class="btn big2" id="helpb">НАСТРОЙКИ</button></div><p class="s" id="mmsg"></p></div></div>
+<div id="menu" class="ov ui mainm"><svg class="logo" viewBox="0 0 540 200" aria-label="DayZ Town Siege"><defs>
+<filter id="rough"><feTurbulence type="fractalNoise" baseFrequency=".05" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="4"/></filter>
+<filter id="glow" x="-20%" y="-30%" width="140%" height="160%"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<radialGradient id="fire" cx="50%" cy="65%"><stop offset="0" stop-color="#ffa63a" stop-opacity=".9"/><stop offset="1" stop-color="#ff5a00" stop-opacity="0"/></radialGradient>
+<radialGradient id="hole"><stop offset="0" stop-color="#050505"/><stop offset=".55" stop-color="#202020"/><stop offset="1" stop-color="#8a8a8a"/></radialGradient></defs>
+<ellipse cx="430" cy="62" rx="95" ry="62" fill="url(#fire)"/><ellipse cx="110" cy="150" rx="70" ry="28" fill="url(#fire)" opacity=".5"/>
+<text x="36" y="132" font-size="132" font-weight="700" fill="#cfcfca" stroke="#111" stroke-width="6" paint-order="stroke" filter="url(#rough)" style="font-family:Oswald,Impact,sans-serif">DayZ</text>
+<text x="66" y="186" font-size="64" font-weight="700" letter-spacing="3" fill="#d8d3c4" stroke="#0f0f0f" stroke-width="5" paint-order="stroke" filter="url(#glow)" style="font-family:Oswald,Impact,sans-serif">TOWN SIEGE</text>
+<g stroke="#4a4a4a" stroke-width="1.5"><circle cx="30" cy="58" r="11" fill="url(#hole)"/><circle cx="52" cy="38" r="7" fill="url(#hole)"/><circle cx="206" cy="78" r="9" fill="url(#hole)"/><circle cx="308" cy="52" r="12" fill="url(#hole)"/><circle cx="258" cy="196" r="8" fill="url(#hole)"/><circle cx="402" cy="168" r="10" fill="url(#hole)"/><circle cx="510" cy="96" r="8" fill="url(#hole)"/></g></svg>
+<div class="mcol"><button class="mbt" id="cont">ПРОДОЛЖИТЬ ИГРУ</button><button class="mbt" id="play">НАЧАТЬ НОВУЮ ИГРУ</button><button class="mbt" id="skb">СКИНЫ И МАГАЗИН</button><button class="mbt" id="helpb">НАСТРОЙКИ</button><button class="mbt" id="frb">МУЛЬТИПЛЕЕР</button><button class="mbt" id="qb">ВЫХОД</button></div>
+<p class="mmsg" id="mmsg"></p>
+<div id="me" class="pcard" title="Открыть профиль"><div class="meav" id="meAv"></div><div class="mei"><b id="meNick"></b><small>ЗВАНИЕ: <span id="meRank"></span></small><small>УБИТО ЗОМБИ: <span id="meKills">0</span></small><small>ДЕНЬГИ: <span id="meMoney">0</span></small><small id="meLv" style="color:#d9992b"></small><small>ID: <span id="meId"></span></small></div></div></div>
 
 <div id="help" class="ov side h"><div class="mside wide"><div class="stripe"></div>
 <h1>НАСТРОЙКИ И ПОМОЩЬ</h1>
 <div class="keys">WASD — движение, Shift — бег, Пробел — прыжок<br>Мышь — обзор (без захвата мыши у левого/правого края экрана обзор плавно крутится сам; стрелки ← → тоже)<br>ЛКМ — атака, ПКМ — прицел<br>1 / 2 / колесо / Q — оружие, R — перезарядка<br>Левый Alt — сменить руку (всё оружие и нож перейдут в другую руку)<br>P или Esc — пауза, M — звук</div>
 <label class="sl">Чувствительность<input class="sens" type="range" min="1" max="10" value="5"></label>
 <label class="sl opt"><span>Оптимизация<small>без текстур, теней и эффектов — игра станет однотонной, зато быстрее</small></span><input type="checkbox" class="sw"></label>
-<div class="row" style="margin-top:10px"><button class="btn" id="chAcc">СМЕНИТЬ АККАУНТ</button></div>
+
 <p class="s" id="tabmsg"></p>
 <div class="row"><button class="btn big" id="hback">НАЗАД</button><button class="btn tab">В отдельной вкладке</button><button class="btn mute">Звук: вкл</button></div></div></div>
 
@@ -160,25 +241,26 @@ input{user-select:text;-webkit-user-select:text}
 <div id="sdet" class="ov skmodal h"><div class="panel" style="text-align:center"><div class="stripe"></div><h1 id="sdn" style="font-size:36px"></h1><p class="s" id="sdr" style="margin:0 0 10px;letter-spacing:3px"></p><img id="sdimg" style="width:86%">
 <div class="row" style="justify-content:center;margin-top:16px"><button class="btn big" style="flex:0 1 280px" id="sdeq">ЭКИПИРОВАТЬ</button><button class="btn" id="sdback">НАЗАД</button></div></div></div>
 
-<div id="modes" class="ov modes h"><div class="mwrap">
+<div id="modes" class="ov ui modes h"><div class="mwrap">
 <div class="mtop"><button class="btn" id="mback">‹ НАЗАД</button><h1>РЕЖИМ ИГРЫ</h1></div>
 <div class="mcards">
 <div class="mcard" id="msolo"><div class="mimg" id="mimg1"></div><b>СОЛО</b><small>Одиночная игра</small></div>
 <div class="mcard" id="mfr"><div class="mimg" id="mimg2"></div><b>С ДРУЗЬЯМИ</b><small>Кооператив по локальной сети</small></div>
 </div></div></div>
 
-<div id="lobby" class="ov modes h"><div class="panel lob"><div class="stripe"></div>
-<h1 style="font-size:40px">С ДРУЗЬЯМИ</h1>
-<div class="prow" style="margin-bottom:12px"><span>Вы: <b id="lobnick" style="color:var(--amber)"></b> · ID <b id="lobid" style="color:var(--amber)"></b></span><button class="btn" id="lobcopy">КОПИРОВАТЬ</button></div>
-<div class="row" style="margin-bottom:12px"><input id="srch" placeholder="ID друга (например K7F3-9QX2) или ник" style="margin:0;flex:1;width:auto;min-width:0"><button class="btn" id="sfind">НАЙТИ</button></div>
-<p class="s" id="lobst"></p>
-<div id="lobf"></div>
-<div id="lobl"></div>
-<div id="lobhost" class="prow" style="display:none"></div>
-<div id="lobman"><p class="s" style="margin-bottom:6px;color:var(--amber)">ВОЙТИ К ДРУГУ</p><input id="srvip" placeholder="Адрес друга в Radmin VPN, например 26.12.34.56"><div class="row" style="margin-bottom:16px"><button class="btn" id="srvgo">ПОДКЛЮЧИТЬСЯ</button><button class="btn" id="srvscan">ИСКАТЬ В СЕТИ</button></div></div>
-<details class="srvhow"><summary>Как играть через Radmin VPN</summary>
-<p class="s" style="margin:8px 0">1. Оба подключены к одной сети в Radmin VPN.<br>2. Хозяин открывает «Друзья»: вверху увидит адрес своей комнаты (начинается с 26.). Копирует и отправляет другу.<br>3. Друг открывает «Друзья», вставляет этот адрес в поле «Войти к другу» и жмёт «Подключиться».<br>4. Найдите друг друга по нику или ID, нажмите «Запрос» — друг нажимает «Принять».<br>5. При первом запуске Windows спросит про брандмауэр — нажмите «Разрешить доступ» (поставьте обе галочки).</p></details>
-<div class="row"><button class="btn" id="lback">‹ НАЗАД</button><button class="btn" id="lretry">ОБНОВИТЬ</button></div></div></div>
+<div id="lobby" class="ov ui h"><div class="frame mpf">
+<div class="mpl"><div class="mph">КОМНАТЫ</div><div id="roomList" class="roomlist"></div>
+<input id="srvip" class="inp2" placeholder="АДРЕС ДРУГА (Radmin VPN), напр. 26.12.34.56"><input id="joinPw" class="inp2" type="password" placeholder="Пароль (если есть)">
+<div class="rwx"><button class="mbt sm" id="srvgo">ПОДКЛЮЧИТЬСЯ</button><button class="mbt sm" id="srvscan">ИСКАТЬ</button></div><div id="lobman" style="display:none"></div>
+<div id="plView" style="display:none"><div class="mph">ИГРОКИ В КОМНАТЕ</div><div class="rwx"><input id="srch" class="inp2" placeholder="Найти по нику или ID"><button class="mbt sm" id="sfind">НАЙТИ</button></div><div id="lobf"></div><div id="lobl"></div></div></div>
+<div class="mpr"><div class="mph">СОЗДАТЬ ПРИВАТНУЮ КОМНАТУ</div>
+<div class="fr"><label>НАЗВАНИЕ КОМНАТЫ</label><input id="crName" class="inp2" maxlength="24"></div>
+<div class="fr"><label>ПАРОЛЬ</label><input id="crPw" class="inp2" type="password" maxlength="20" placeholder="(необязательно)"></div>
+<div class="fr"><label>МАКС. ИГРОКОВ</label><span class="chip">2</span></div><div class="fr"><label>ТИП ИГРЫ</label><span class="chip on">КООПЕРАТИВ</span></div>
+<div class="prow"><span>Вы: <b id="lobnick" style="color:var(--amber)"></b> · ID <b id="lobid" style="color:var(--amber)"></b></span><button class="btn" id="lobcopy">КОПИРОВАТЬ</button></div>
+<div id="lobhost" class="prow" style="display:none"></div><p id="lobst" class="lst"></p>
+<div class="rwx"><button class="mbt sm" id="crCreate">СОЗДАТЬ</button><button class="mbt sm" id="crFind">НАЙТИ ИГРУ</button></div></div>
+<div class="mpfoot"><button class="mbt sm" id="lback">‹ НАЗАД</button><button class="mbt sm" id="lretry">ОБНОВИТЬ</button></div></div></div>
 
 <div id="inv" class="ov skmodal h"><div class="panel" style="text-align:center"><div class="stripe"></div>
 <h1 style="font-size:34px">ЗАПРОС В ИГРУ</h1><p class="s" style="text-align:center"><b id="invn" style="color:var(--amber)"></b> зовёт вас играть вместе</p>
@@ -217,6 +299,28 @@ input{user-select:text;-webkit-user-select:text}
 <div class="mcard" id="wsg"><div class="mimg" id="wsgImg" style="background-size:contain;background-color:#d7d9de"></div><b>ДРОБОВИК</b><small>Мощный выстрел · 6 патронов · перезарядка по одному</small></div>
 <div class="mcard" id="wak"><div class="mimg" id="wakImg" style="background-size:contain;background-color:#fff"></div><b>АК-47</b><small>Автоматический огонь · магазин 30 · отдача растёт при стрельбе</small></div>
 </div></div></div>
+
+<div id="set" class="ov ui h"><div class="frame setf">
+<div class="tbs" id="setTabs"><button class="tb on" data-t="0">ОБЩИЕ</button><button class="tb" data-t="1">ГРАФИКА</button><button class="tb" data-t="2">УПРАВЛЕНИЕ</button><button class="tb" data-t="3">ЗВУК</button></div>
+<div class="tpane on" id="sp0">
+<div class="srw"><span>ЯЗЫК:</span><div class="sel"><button class="ar" data-a="lang-">‹</button><b id="vLang"></b><button class="ar" data-a="lang+">›</button></div></div>
+<div class="srw"><span>ГРОМКОСТЬ МУЗЫКИ:</span><input type="range" class="amb vmus" min="0" max="100" value="50"></div>
+<div class="srw"><span>ГРОМКОСТЬ ЗВУКОВ:</span><input type="range" class="amb vsfx" min="0" max="100" value="50"></div>
+<div class="srw"><span>СЛОЖНОСТЬ:</span><div class="sel"><button class="ar" data-a="diff-">‹</button><b id="vDiff"></b><button class="ar" data-a="diff+">›</button></div></div>
+<div class="srw"><span>ПОЛНЫЙ ЭКРАН:</span><input type="checkbox" class="sw2" id="swFs"></div>
+<div class="srw"><span>ГРАФИКА:</span><div class="sel"><button class="ar" data-a="gq-">‹</button><b id="vGq"></b><button class="ar" data-a="gq+">›</button></div></div></div>
+<div class="tpane" id="sp1"><div class="srw"><span>Оптимизация<small>без текстур, теней и эффектов — игра станет однотонной, зато быстрее</small></span><input type="checkbox" class="sw"></div></div>
+<div class="tpane" id="sp2"><div class="srw"><span>Чувствительность</span><input class="sens amb" type="range" min="1" max="10" value="5"></div>
+<div class="keys">WASD — движение, Shift — бег, Пробел — прыжок · Мышь — обзор · ЛКМ — огонь, ПКМ — прицел · R — перезарядка · 1/2 или колесо — оружие</div></div>
+<div class="tpane" id="sp3"><div class="srw"><span>ГРОМКОСТЬ МУЗЫКИ:</span><input type="range" class="amb vmus" min="0" max="100" value="50"></div>
+<div class="srw"><span>ГРОМКОСТЬ ЗВУКОВ:</span><input type="range" class="amb vsfx" min="0" max="100" value="50"></div><div class="srw"><span></span><button class="mbt sm mute">Звук: вкл</button></div></div>
+<div class="srw" style="justify-content:center"><button class="btn" id="chAcc">СМЕНИТЬ АККАУНТ</button></div>
+<div class="setfoot"><button class="mbt sm" id="setReset">СБРОСИТЬ</button><button class="mbt sm" id="setBack">НАЗАД</button><button class="mbt sm" id="setApply">ПРИМЕНИТЬ</button></div></div></div>
+
+<div id="shop" class="ov ui h"><div class="frame shopf">
+<div class="tbs"><button class="tb on" id="shT0">СКИНЫ ПЕРСОНАЖА</button><button class="tb" id="shT1">ОРУЖИЕ</button></div>
+<div class="shbody"><div class="shprev"><canvas id="shFig" width="200" height="270"></canvas><div class="shcoin">🪙 <span id="shG">0G</span></div></div><div class="shlist" id="shList"></div></div>
+<div class="shfoot"><b id="shG2">0G</b><button class="mbt sm" id="shCases">КЕЙСЫ</button><button class="mbt sm" id="shBack">НАЗАД</button></div></div></div>
 
 <div id="pause" class="ov h"><div class="panel"><div class="stripe"></div>
 <h1>ПАУЗА</h1><p class="s" id="pausetxt">Враги ждут.</p>
@@ -574,14 +678,14 @@ function freePt(){for(let i=0;i<30;i++){const x=R(-55,55),z=R(-55,55);if(!cols.s
 
 // ---------- звук ----------
 let ac,muted=false;
-function AC(){if(!ac)ac=new(window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume()}
+function AC(){if(!ac){ac=new(window.AudioContext||window.webkitAudioContext)();const mg=ac.createGain(),rd=ac.destination;mg.gain.value=SFXV*2;mg.connect(rd);ac._real=rd;ac._mg=mg;Object.defineProperty(ac,'destination',{value:mg})}if(ac.state==='suspended')ac.resume();if(UIOK)ambInit()}
 function noise(d,f,g,ty='lowpass'){if(muted||!ac)return;const n=ac.sampleRate*d|0,b=ac.createBuffer(1,n,ac.sampleRate),o=b.getChannelData(0);for(let i=0;i<n;i++)o[i]=(Math.random()*2-1)*(1-i/n);
  const s=ac.createBufferSource(),fl=ac.createBiquadFilter(),gn=ac.createGain();s.buffer=b;fl.type=ty;fl.frequency.value=f;gn.gain.value=g;s.connect(fl);fl.connect(gn);gn.connect(ac.destination);s.start()}
 function tone(f,d,g,ty='sine',f2){if(muted||!ac)return;const o=ac.createOscillator(),gn=ac.createGain(),t=ac.currentTime;o.type=ty;o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);
  gn.gain.setValueAtTime(g,t);gn.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(gn);gn.connect(ac.destination);o.start();o.stop(t+d)}
 const SND={glass(){noise(.5,6000,.6,'highpass');tone(3200,.25,.15,'triangle',1800);tone(2400,.35,.1,'triangle',1400)},shot(){noise(.4,1400,.9);tone(100,.3,.6,'sine',35)},akshot(){noise(.13,2400,.6);tone(150,.09,.5,'sawtooth',55)},click(){tone(900,.04,.12,'square',500)},swing(){noise(.18,2500,.35,'highpass')},hit(){tone(220,.12,.3,'square',80)},hurt(){tone(120,.25,.4,'sawtooth',55)},
  growl(){tone(R(60,90),.6,.1,'sawtooth',45)},step(){noise(.06,400,.12)},pick(){tone(500,.1,.2,'triangle',900)}};
-function setMute(m){muted=m;D.querySelectorAll('.mute').forEach(b=>b.textContent='Звук: '+(m?'выкл':'вкл'))}
+function setMute(m){muted=m;if(UIOK)ambVol();D.querySelectorAll('.mute').forEach(b=>b.textContent='Звук: '+(m?'выкл':'вкл'))}
 D.querySelectorAll('.mute').forEach(b=>b.onclick=()=>setMute(!muted));
 
 // ---------- оружие (с руками в перчатках) ----------
@@ -706,7 +810,7 @@ function mkZ(x,z,rise,fty){
  const arms=[-1,1].map(sg=>{const s=piv(spine,sg*.33,.5),e=piv(s,0,-.34),fm=Math.random()<.3?skb:sk;add(ZG.cap,sh,s);add(ZG.ua,Math.random()<.4?sk:sh,s);add(ZG.ecap,fm,e);add(ZG.fa,fm,e);add(ZG.hand,fm,piv(e,0,-.32));return{s,e}});
  const legs=[-1,1].map(sg=>{const h=piv(hips,sg*.11,-.06),k=piv(h,0,-.44);add(ZG.hp,pn,h);add(ZG.th,pn,h,[0,0,0],1);add(ZG.kn,pn,k);add(ZG.sn,Math.random()<.3?skb:pn,k);add(ZG.ft,zSo,piv(k,0,-.35));return{h,k}});
  g.scale.set(T.sc*T.sx,T.sc,T.sc*T.sx);g.position.set(x,rise?-1.6:0,z);scene.add(g);
- const o={id:++ZID,g,bd,hips,spine,neck,head,jaw,arms,legs,parts,pn,lg:[0,0],ls:[-1,-1],mob:1,crawl:false,tw:0,ty,sc:T.sc,dm:T.dm,hp:(50+wave*6)*T.hp,speed:(R(1.5,2.4)+wave*.08)*T.sp,t:R(0,6),tm:R(0,50),ph:R(0,6.28),cd:0,fl:0,kv:new THREE.Vector3(),dead:false,dy:0,wa:R(0,6.28),wt:R(1,4),ws:.6,
+ const o={id:++ZID,g,bd,hips,spine,neck,head,jaw,arms,legs,parts,pn,lg:[0,0],ls:[-1,-1],mob:1,crawl:false,tw:0,ty,sc:T.sc,dm:T.dm,hp:(50+wave*6)*T.hp*DH,speed:(R(1.5,2.4)+wave*.08)*T.sp,t:R(0,6),tm:R(0,50),ph:R(0,6.28),cd:0,fl:0,kv:new THREE.Vector3(),dead:false,dy:0,wa:R(0,6.28),wt:R(1,4),ws:.6,
   at:-1,hit:0,stag:0,rise:rise?1.4:0,limp:Math.random()<.3?1:0,dang:Math.random()<.35?1:0,fd:-1,dsp:0};
  zs.push(o);return o}
 function setHit(z,on){z.parts.forEach(p=>p.material=on?hitM:p.userData.m)}
@@ -718,7 +822,7 @@ function hurtZ(z,dmg,dx,dz,kn){if(z.dead)return;
 
 // ---------- состояние ----------
 const P={x:0,z:0,y:0,vy:0,yaw:0,pitch:0,ty:0,tp:0,st:100,tired:0};
-let HPM=100,SPM=1,STD=1,DMM=1,AMM=0,REG=0,regT=0,WP='sg',MAGMAX=6,RES0=18,RESCAP=60,PD=12,PF=.3,PR=25,KB=.9,akRc=0,akBT=0,akS=[0,0,0],state='menu',hp=100,mag=6,reserve=18,wave=0,kills=0,toSpawn=0,spT=0,wp=1.5,ptime=0,slot=1,want=1,swT=0,adsT=0,cd=0,kick=0,pumpT=1,kT=-1,kHit=0,reloading=false,rT=0,fT=0,vt=0,mt=0,stepT=0,gT_=0,bob=0,sens=5,mouseL=false,mouseR=false,clickQ=false;
+let HPM=100,SPM=1,STD=1,DMM=1,AMM=0,REG=0,regT=0,UIOK=false,CONTW=0,SFXV=1,MUSV=.5,DH=1,DD=1,PRM=1.5,AMB=null,WP='sg',MAGMAX=6,RES0=18,RESCAP=60,PD=12,PF=.3,PR=25,KB=.9,akRc=0,akBT=0,akS=[0,0,0],state='menu',hp=100,mag=6,reserve=18,wave=0,kills=0,toSpawn=0,spT=0,wp=1.5,ptime=0,slot=1,want=1,swT=0,adsT=0,cd=0,kick=0,pumpT=1,kT=-1,kHit=0,reloading=false,rT=0,fT=0,vt=0,mt=0,stepT=0,gT_=0,bob=0,sens=5,mouseL=false,mouseR=false,clickQ=false;
 const keys={},pks=[],parts=[];
 const pm=new THREE.BoxGeometry(.07,.07,.07),pms={};
 for(let i=0;i<60;i++){const m=new THREE.Mesh(pm,new THREE.MeshBasicMaterial({color:0xaa1111}));m.visible=false;scene.add(m);parts.push({m,v:new THREE.Vector3(),l:0})}
@@ -746,7 +850,7 @@ function reset(){ZMAP.clear();kbx=kbz=0;zs.forEach(z=>scene.remove(z.g));zs.leng
 function show(id,on){$(id).classList.toggle('h',!on);D.body.classList.toggle('pl',state==='play')}
 function lock(){try{const p=$('c').requestPointerLock();if(p&&p.catch)p.catch(()=>{})}catch(e){}setTimeout(()=>{if(state==='play'&&!D.pointerLockElement)toast('Здесь браузер не даёт захватить мышь: ведите мышью как обычно, если упёрлись в край — верните её назад. Стрелки ← → крутят без ограничений')},700)}
 let mX=innerWidth/2;
-function startGame(){AC();setWP(ACC&&ACC.wp==='ak'?'ak':'sg');reset();mpReset();if(MP)P.x=MP.role==='host'?-1.3:1.3;show('help',0);show('modes',0);show('lobby',0);show('inv',0);for(let i=0;i<6;i++)dropPk();state='play';show('menu',0);show('pause',0);show('dead',0);show('hud',1);vis();lock();hud()}
+function startGame(){AC();setWP(ACC&&ACC.wp==='ak'?'ak':'sg');reset();if(CONTW>1){wave=CONTW-1;xW=wave}CONTW=0;mpReset();if(MP)P.x=MP.role==='host'?-1.3:1.3;show('help',0);show('modes',0);show('lobby',0);show('inv',0);for(let i=0;i<6;i++)dropPk();state='play';show('menu',0);show('pause',0);show('dead',0);show('hud',1);vis();lock();hud()}
 function toMenu(){mpLeave();reset();refreshWho();menuZ();state='menu';show('help',0);show('pause',0);show('dead',0);show('hud',0);show('menu',1);wk.visible=ws.visible=wa.visible=false;D.exitPointerLock()}
 function pause(){if(state!=='play')return;state='pause';mouseL=mouseR=false;show('pause',1);D.exitPointerLock()}
 function resume(){if(state!=='pause')return;mX=innerWidth/2;state='play';show('pause',0);lock()}
@@ -1049,7 +1153,7 @@ function updZs(dt){gt-=dt;const play=state==='play';const TG=[];if(play)TG.push(
    if(dist<reach){sp=0;if(z.at<0&&!rising){z.cd-=dt;if(z.cd<=0){z.at=0;z.cd=1.1;z.hit=0}}}
    if(gt<=0&&dist<20&&Math.random()<dt*.5){SND.growl();gt=.7}}
   else{z.wt-=dt;if(z.wt<0){z.wa=R(0,6.28);z.wt=R(2,5);z.ws=Math.random()<.3?0:.6}mx=Math.sin(z.wa);mz=Math.cos(z.wa);sp=z.ws;face=z.wa}
-  if(z.at>=0){sp=0;z.at+=dt/.75;if(z.at>=.55&&!z.hit){z.hit=1;const dmg=(8+wave*1.5)*z.dm;if(play&&Math.hypot(P.x-p.x,P.z-p.z)<reach+.6)hurt(dmg);if(MP&&RM.ok&&Math.hypot(RM.x-p.x,RM.z-p.z)<reach+.6)netSend({t:'hurt',d:Math.round(dmg)})}if(z.at>=1)z.at=-1}
+  if(z.at>=0){sp=0;z.at+=dt/.75;if(z.at>=.55&&!z.hit){z.hit=1;const dmg=(8+wave*1.5)*z.dm*DD;if(play&&Math.hypot(P.x-p.x,P.z-p.z)<reach+.6)hurt(dmg);if(MP&&RM.ok&&Math.hypot(RM.x-p.x,RM.z-p.z)<reach+.6)netSend({t:'hurt',d:Math.round(dmg)})}if(z.at>=1)z.at=-1}
   if(rising)sp=0;if(z.stag>0)sp*=.25;sp*=z.mob;
   p.x+=(mx*sp+z.kv.x)*dt;p.z+=(mz*sp+z.kv.z)*dt;z.kv.multiplyScalar(Math.exp(-6*dt));resolve(p,.4*(z.ty===2?1.3:1));
   p.y=rising?-1.6*Math.pow(z.rise/1.4,2):0;z.g.rotation.x=rising?(z.rise/1.4)*.5:0;z.g.rotation.z=0;
@@ -1082,8 +1186,8 @@ function post(to,msgs){if(!NET.base||!NET.id)return;fetch(NET.base+'/send',{meth
 function netSend(m){if(MP)NET.q.push(m)}
 function flush(){if(MP&&NET.q.length){const q=NET.q;NET.q=[];post(MP.peer,q)}}
 function netClose(){if(NET.es){const e=NET.es;NET.es=null;e.close()}NET.id=null;NET.list=[];NET.q=[];if(NET.pend)clearTimeout(NET.pend.tm);NET.pend=null;NET.inv=null}
-function netConnect(base){netClose();NET.base=base;try{if(base!==location.origin)localStorage.setItem('mk_srv',base)}catch(e){}
- lobS('Подключаюсь…');const es=new EventSource(base+'/events?name='+encodeURIComponent(NK)+'&uid='+encodeURIComponent(ACC?ACC.id:''));NET.es=es;
+function netConnect(base,pw){netClose();NET.base=base;NET.pw=pw||'';try{if(base!==location.origin)localStorage.setItem('mk_srv',base)}catch(e){}
+ lobS('Подключаюсь…');const es=new EventSource(base+'/events?name='+encodeURIComponent(NK)+'&uid='+encodeURIComponent(ACC?ACC.id:'')+'&pw='+encodeURIComponent(NET.pw||''));NET.es=es;
  es.onmessage=e=>{let m;try{m=JSON.parse(e.data)}catch(_){return}onSrv(m)};
  es.onerror=()=>{if(NET.es!==es||MP)return;NET.id=null;NET.list=[];renderList();lobS('Связь с сервером потеряна, пробую снова…')}}
 async function showHost(own){const H=$('lobhost');H.style.display='none';if(!own||!NET.base)return;
@@ -1094,6 +1198,7 @@ async function showHost(own){const H=$('lobhost');H.style.display='none';if(!own
 function onSrv(m){
  if(m.t==='hello'){NET.id=m.id;const own=NET.base===location.origin;lobS(own?'Ваша комната готова. Отправьте другу адрес выше или найдите игрока в списке.':'Вы в комнате друга ('+NET.base.replace('http://','')+'). Найдите его по нику или ID.');showHost(own)}
  else if(m.t==='list'){NET.list=m.l.filter(p=>p.id!==NET.id);renderList()}
+ else if(m.t==='badpw'){netClose();renderList();lobS('Неверный пароль комнаты')}
  else if(m.t==='taken'){netClose();renderList();lobS('Ник «'+NK+'» уже занят в сети. Выберите другой и нажмите «Сохранить».')}
  else if(m.t==='busy'){if(NET.pend)clearTimeout(NET.pend.tm);NET.pend=null;lobS('Этот игрок уже в игре');renderList()}
  else if(m.t==='gone'){if(NET.pend)clearTimeout(NET.pend.tm);NET.pend=null;lobS('Игрок отключился');renderList()}
@@ -1104,7 +1209,7 @@ function lobS(t){$('lobst').textContent=t}
 let FR=[];try{FR=JSON.parse(localStorage.getItem('mk_friends')||'[]')}catch(e){}
 const saveFR=()=>{try{localStorage.setItem('mk_friends',JSON.stringify(FR))}catch(e){}};
 const isFr=n=>FR.some(f=>f.toLowerCase()===n.toLowerCase());
-function renderList(){const L=$('lobl'),S=$('srch'),F=$('lobf');
+function renderList(){const L=$('lobl'),S=$('srch'),F=$('lobf');$('plView').style.display=NET.id?'':'none';
  const on=n=>NET.list.find(p=>p.name.toLowerCase()===n.toLowerCase());
  if(NET.pend){F.innerHTML='';L.innerHTML='<div class="prow"><span>Ждём ответа от '+esc(NET.pend.name)+'…</span><button class="btn" id="lcan">ОТМЕНА</button></div>';return}
  F.innerHTML=FR.length?'<p class="s" style="margin-bottom:8px;color:var(--amber)">МОИ ДРУЗЬЯ</p>'+FR.map(n=>{const p=NET.id?on(n):null,ok=p&&!p.busy;
@@ -1122,14 +1227,13 @@ let scanning=0;
 function subnetsToScan(){const out=[],add=p=>{if(p&&!out.includes(p))out.push(p)},m=x=>{const r=/^(?:https?:\/\/)?(\d+\.\d+\.\d+)\./.exec(x||'');return r?r[1]+'.':null};
  add(m($('srvip').value));try{add(m(localStorage.getItem('mk_srv')))}catch(e){}
  ['192.168.0.','192.168.1.','192.168.2.','192.168.3.','192.168.10.','192.168.100.','192.168.43.','192.168.137.','10.0.0.','10.0.1.','10.1.1.','10.10.10.','172.16.0.','172.20.10.','172.17.0.'].forEach(add);return out}
-async function scanLan(){if(scanning)return;scanning=1;const subs=subnetsToScan();
- for(let n=0;n<subs.length;n++){const s=subs[n];lobS('Ищу сервер в сети '+s+'* ('+(n+1)+' из '+subs.length+')…');let found=null,k=0;const ips=[];for(let i=1;i<255;i++)ips.push(s+i);
-  await Promise.all(Array.from({length:80},async()=>{while(k<ips.length&&!found){const ip=ips[k++];if(await ping('http://'+ip+':47831',450))found='http://'+ip+':47831'}}));
-  if(found){scanning=0;netConnect(found);return}}
- scanning=0;lobS('В сети ничего не найдено. Проверьте, что сервер запущен, и введите его адрес вручную (для VPN — адрес из окна сервера).')}
+async function scanLan(){if(scanning)return;scanning=1;const subs=subnetsToScan();let any=0;
+ for(let n=0;n<subs.length&&!any;n++){const s=subs[n];lobS('Ищу комнаты в сети '+s+'* ('+(n+1)+' из '+subs.length+')…');let k=0;const ips=[];for(let i=1;i<255;i++)ips.push(s+i);
+  await Promise.all(Array.from({length:80},async()=>{while(k<ips.length){const a=ips[k++]+':47831',r=await pingInfo('http://'+a,450);if(r){any=1;addRoom(a,r.info,r.ms);rememberRoom(a)}}}))}
+ scanning=0;lobS(any?'Найдено комнат: '+ROOMS.length+'. Нажмите на комнату, чтобы войти.':'Комнат в сети не найдено. Пусть друг создаст комнату, или введите его адрес вручную.')}
 async function manualConnect(){let v=$('srvip').value.trim();if(!v)return;if(!/^https?:\/\//.test(v))v='http://'+v;if(!/:\d+$/.test(v))v+=':47831';
- lobS('Проверяю '+v+'…');if(await ping(v,1500))netConnect(v);else lobS('Комната по адресу '+v+' не отвечает. Проверьте адрес, Radmin VPN и разрешение в брандмауэре.')}
-function openLobby(from){LF=from||'modes';show('modes',0);show('menu',0);show('lobby',1);$('lobnick').textContent=NK;$('lobid').textContent=ACC?ACC.id:'';connectAuto()}
+ lobS('Проверяю '+v+'…');if(await ping(v,1500)){rememberRoom(v.replace('http://',''));netConnect(v,$('joinPw').value)}else lobS('Комната по адресу '+v+' не отвечает. Проверьте адрес, Radmin VPN и разрешение в брандмауэре.')}
+function openLobby(from){LF=from||'modes';show('modes',0);show('menu',0);show('lobby',1);$('lobnick').textContent=NK;$('lobid').textContent=ACC?ACC.id:'';if(!$('crName').value)$('crName').value=NK;loadRooms();connectAuto()}
 function closeLobby(){netClose();show('inv',0);show('lobby',0);if(LF==='menu')show('menu',1);else{show('modes',1);capModes()}}
 function lobClick(e){const b=e.target.closest('button');if(!b)return;
  if(b.id==='lcan'){if(NET.pend){clearTimeout(NET.pend.tm);post(NET.pend.to,[{t:'cancel'}]);NET.pend=null;lobS('Запрос отменён');renderList()}return}
@@ -1390,7 +1494,7 @@ function akPose(dt,hd,mvb,mvb2,fa){wa.scale.x=hd;akBT=Math.max(0,akBT-dt*9);akRc
 function renderWsel(){const w=ACC&&ACC.wp==='ak'?'ak':'sg';$('wsg').classList.toggle('sel',w==='sg');$('wak').classList.toggle('sel',w==='ak');
  $('wsgImg').style.backgroundImage='url('+skinIcon(SKS.eq)+')';$('wakImg').style.backgroundImage='url('+AKIMG+')'}
 function openWsel(){if(!ACC)return;renderWsel();show('menu',0);show('wsel',1)}
-$('wpb').onclick=openWsel;$('wback').onclick=()=>{show('wsel',0);show('menu',1)};
+$('wback').onclick=()=>{show('wsel',0);show('menu',1)};
 $('wsg').onclick=()=>{if(ACC){ACC.wp='sg';saveDB();renderWsel()}};$('wak').onclick=()=>{if(ACC){ACC.wp='ak';saveDB();renderWsel()}};
 
 // ================= АККАУНТЫ И ПРОГРЕСС =================
@@ -1424,14 +1528,14 @@ function refreshWho(){if(!ACC)return;setAv($('meAv'),ACC);$('meNick').textConten
 function gain(n){if(!ACC||n<=0)return;const b=lvlOf(ACC.xp).L;ACC.xp+=n;saveDB();const a=lvlOf(ACC.xp).L;if(a>b){toast('Новый уровень '+a+'! +1 очко навыков (меню → Профиль)');try{SND.pick()}catch(e){}}}
 function accTick(){if(!ACC||state==='menu'){xK=xW=0;return}
  if(kills<xK)xK=kills;if(wave<xW)xW=wave;
- if(kills>xK){gain((kills-xK)*10);xK=kills}
- if(wave>xW){gain(50*(wave-Math.max(xW,1)));xW=wave}}
+ if(kills>xK){const dk=kills-xK;gain(dk*10);earn(dk*5,dk);xK=kills}
+ if(wave>xW){const nw=Math.max(0,wave-Math.max(xW,1));gain(50*nw);earn(25*nw,0);if(wave>(ACC.bw||0))ACC.bw=wave;xW=wave}}
 
 function aMsg(t){$('aMsg').textContent=t}
 function setAM(m){AM=m;$('aMail').style.display=$('aPass2').style.display=m==='reg'?'':'none';$('aNick').placeholder=m==='reg'?'Придумайте ник (2–16 символов)':'Ник или почта';
  $('aGo').textContent=m==='reg'?'СОЗДАТЬ АККАУНТ':'ВОЙТИ';$('atabL').style.opacity=m==='login'?1:.5;$('atabR').style.opacity=m==='reg'?1:.5;aMsg('')}
 function showAuth(){show('menu',0);show('prof',0);show('auth',1);setAM(DB.accs.length?'login':'reg');$('aPass').value=$('aPass2').value='';}
-function login(a){ACC=a;DB.cur=a.nick.toLowerCase();saveDB();NK=a.nick;SKS=fixSks(a.sks);a.sks=SKS;const gift=!a.kgr;if(gift){a.kgr=1;SKS.ck+=1}saveDB();applySkills();applySkin(SKS.eq);applyKnife(SKS.eqk);renderInv();refreshWho();show('auth',0);show('menu',1);$('aPass').value=$('aPass2').value='';if(gift)menuMsg('🎁 Бесплатный кейс с ножами уже в инвентаре!')}
+function login(a){ACC=a;DB.cur=a.nick.toLowerCase();saveDB();NK=a.nick;SKS=fixSks(a.sks);a.sks=SKS;const gift=!a.kgr;if(gift){a.kgr=1;SKS.ck+=1}if(!a.gg){a.gg=1;a.g=(a.g||0)+1500}saveDB();applySkills();applySkin(SKS.eq);applyKnife(SKS.eqk);if(UIOK)applyOutfit();renderInv();refreshWho();show('auth',0);show('menu',1);$('aPass').value=$('aPass2').value='';if(gift)menuMsg('🎁 Бесплатный кейс с ножами уже в инвентаре!')}
 function doAuth(){const nick=$('aNick').value.trim().replace(/\s+/g,' '),p1=$('aPass').value;
  if(AM==='login'){const q=nick.toLowerCase(),a=DB.accs.find(x=>x.nick.toLowerCase()===q||(x.mail&&x.mail.toLowerCase()===q));
   if(!a||hashPw(p1,a.salt)!==a.hash)return aMsg('Неверный ник/почта или пароль');return login(a)}
@@ -1503,11 +1607,128 @@ function optMat(m,force){if(!m)return;if(Array.isArray(m)){m.forEach(x=>optMat(x
  if(force)m.needsUpdate=true}
 function optPass(force){scene.traverse(o=>{if(o.isPointLight)o.visible=!OPT;else if(o.isMesh||o.isSprite||o.isPoints)optMat(o.material,force)})}
 function setOpt(on,save){OPT=!!on;if(save!==false)try{localStorage.setItem('mk_opt',OPT?'1':'0')}catch(e){}
- renderer.shadowMap.enabled=!OPT;sun.castShadow=!OPT;renderer.setPixelRatio(OPT?Math.min(devicePixelRatio,1)*.8:Math.min(devicePixelRatio,1.5));resize();
- optPass(true);D.querySelectorAll('.sw').forEach(x=>x.checked=OPT);optT=1.2}
+ renderer.shadowMap.enabled=!OPT;sun.castShadow=!OPT;renderer.setPixelRatio(OPT?Math.min(devicePixelRatio,1)*.8:Math.min(devicePixelRatio,PRM));resize();
+ optPass(true);D.querySelectorAll('.sw').forEach(x=>x.checked=OPT);optT=1.2;if(UIOK)uiGq()}
 function optTick(dt){if(!OPT)return;optT-=dt;if(optT<=0){optT=1.2;optPass(false)}}
 D.querySelectorAll('.sw').forEach(x=>{x.checked=OPT;x.onchange=()=>setOpt(x.checked)});
 if(OPT)setOpt(true,false);
+
+// ================= ИНТЕРФЕЙС DAYZ TOWN SIEGE =================
+const DICT={'ПРОДОЛЖИТЬ ИГРУ':'ПРОДОВЖИТИ ГРУ','НАЧАТЬ НОВУЮ ИГРУ':'ПОЧАТИ НОВУ ГРУ','СКИНЫ И МАГАЗИН':'СКІНИ ТА МАГАЗИН','НАСТРОЙКИ':'НАЛАШТУВАННЯ','МУЛЬТИПЛЕЕР':'МУЛЬТИПЛЕЄР','ВЫХОД':'ВИХІД','ЗВАНИЕ:':'ЗВАННЯ:','УБИТО ЗОМБИ:':'УБИТО ЗОМБІ:','ДЕНЬГИ:':'ГРОШІ:','НОВОБРАНЕЦ':'НОВОБРАНЕЦЬ','РЯДОВОЙ':'РЯДОВИЙ','ЕФРЕЙТОР':'ЄФРЕЙТОР','МЛ. СЕРЖАНТ':'МОЛ. СЕРЖАНТ','СЕРЖАНТ':'СЕРЖАНТ','ЛЕЙТЕНАНТ':'ЛЕЙТЕНАНТ','КАПИТАН':'КАПІТАН','МАЙОР':'МАЙОР','ВЕТЕРАН':'ВЕТЕРАН','Открыть профиль':'Відкрити профіль',
+'СКИНЫ ПЕРСОНАЖА':'СКІНИ ПЕРСОНАЖА','ОРУЖИЕ':'ЗБРОЯ','СТАНДАРТ':'СТАНДАРТ','ВОЕННАЯ ФОРМА':'ВІЙСЬКОВА ФОРМА','ПОЛИЦЕЙСКИЙ':'ПОЛІЦЕЙСЬКИЙ','МЕСТНЫЙ ЖИТЕЛЬ':'МІСЦЕВИЙ ЖИТЕЛЬ','КУПИТЬ':'КУПИТИ','ВЫБРАНО':'ВИБРАНО','ВЫБРАТЬ':'ОБРАТИ','КЕЙСЫ':'КЕЙСИ','ДРОБОВИК':'ДРОБОВИК','Дробовик':'Дробовик','Нож':'Ніж','НАЗАД':'НАЗАД','‹ НАЗАД':'‹ НАЗАД','НЕ ХВАТАЕТ ДЕНЕГ':'НЕ ВИСТАЧАЄ ГРОШЕЙ',
+'ОБЩИЕ':'ЗАГАЛЬНІ','ГРАФИКА':'ГРАФІКА','УПРАВЛЕНИЕ':'КЕРУВАННЯ','ЗВУК':'ЗВУК','ЯЗЫК:':'МОВА:','ГРОМКОСТЬ МУЗЫКИ:':'ГУЧНІСТЬ МУЗИКИ:','ГРОМКОСТЬ ЗВУКОВ:':'ГУЧНІСТЬ ЗВУКІВ:','СЛОЖНОСТЬ:':'СКЛАДНІСТЬ:','ПОЛНЫЙ ЭКРАН:':'ПОВНИЙ ЕКРАН:','ГРАФИКА:':'ГРАФІКА:','СБРОСИТЬ':'СКИНУТИ','ПРИМЕНИТЬ':'ЗАСТОСУВАТИ','СЛОЖНОСТЬ: ЛЁГКАЯ':'СКЛАДНІСТЬ: ЛЕГКА','СЛОЖНОСТЬ: НОРМАЛЬНАЯ':'СКЛАДНІСТЬ: НОРМАЛЬНА','СЛОЖНОСТЬ: ТЯЖЁЛАЯ':'СКЛАДНІСТЬ: ВАЖКА','ГРАФИКА: НИЗКАЯ':'ГРАФІКА: НИЗЬКА','ГРАФИКА: СРЕДНЯЯ':'ГРАФІКА: СЕРЕДНЯ','ГРАФИКА: ВЫСОКАЯ':'ГРАФІКА: ВИСОКА','Чувствительность':'Чутливість','Оптимизация':'Оптимізація','без текстур, теней и эффектов — игра станет однотонной, зато быстрее':'без текстур, тіней та ефектів — гра стане однотонною, зате швидшою','Звук: вкл':'Звук: увімк','Звук: выкл':'Звук: вимк','Настройки сохранены':'Налаштування збережено',
+'КОМНАТЫ':'КІМНАТИ','СОЗДАТЬ ПРИВАТНУЮ КОМНАТУ':'СТВОРИТИ ПРИВАТНУ КІМНАТУ','НАЗВАНИЕ КОМНАТЫ':'НАЗВА КІМНАТИ','ПАРОЛЬ':'ПАРОЛЬ','МАКС. ИГРОКОВ':'МАКС. ГРАВЦІВ','ТИП ИГРЫ':'ТИП ГРИ','КООПЕРАТИВ':'КООПЕРАТИВ','СОЗДАТЬ':'СТВОРИТИ','НАЙТИ ИГРУ':'ЗНАЙТИ ГРУ','ИГРОКИ В КОМНАТЕ':'ГРАВЦІ В КІМНАТІ','ПОДКЛЮЧИТЬСЯ':'ПІДКЛЮЧИТИСЬ','ИСКАТЬ':'ШУКАТИ','НАЙТИ':'ЗНАЙТИ','ОБНОВИТЬ':'ОНОВИТИ','ЗАПРОС':'ЗАПИТ','МОИ ДРУЗЬЯ':'МОЇ ДРУЗІ','СЕЙЧАС В СЕТИ':'ЗАРАЗ ОНЛАЙН','в сети':'онлайн','не в сети':'офлайн','в игре':'у грі','+ В ДРУЗЬЯ':'+ У ДРУЗІ','✓ друг':'✓ друг','ЗАПРОС В ИГРУ':'ЗАПИТ У ГРУ','ПРИНЯТЬ':'ПРИЙНЯТИ','ОТКЛОНИТЬ':'ВІДХИЛИТИ','Вы:':'Ви:','КОПИРОВАТЬ':'КОПІЮВАТИ','АДРЕС ДРУГА (Radmin VPN), напр. 26.12.34.56':'АДРЕСА ДРУГА (Radmin VPN), напр. 26.12.34.56','Пароль (если есть)':'Пароль (якщо є)','Найти по нику или ID':'Знайти за ніком або ID','(необязательно)':'(необов’язково)','Комнат пока нет. Нажмите «Найти игру» или введите адрес друга ниже.':'Кімнат поки немає. Натисніть «Знайти гру» або введіть адресу друга нижче.',
+'РЕЖИМ ИГРЫ':'РЕЖИМ ГРИ','СОЛО':'СОЛО','Одиночная игра':'Одиночна гра','С ДРУЗЬЯМИ':'З ДРУЗЯМИ','Кооператив по локальной сети':'Кооператив по локальній мережі',
+'ПАУЗА':'ПАУЗА','ПРОДОЛЖИТЬ':'ПРОДОВЖИТИ','Рестарт':'Рестарт','В меню':'В меню','ВЫ ПОГИБЛИ':'ВИ ЗАГИНУЛИ','ЗАНОВО':'ЗНОВУ','КОНЕЦ ИГРЫ':'КІНЕЦЬ ГРИ','Враги ждут.':'Вороги чекають.','АККАУНТ':'АКАУНТ','ВХОД':'ВХІД','РЕГИСТРАЦИЯ':'РЕЄСТРАЦІЯ','ВОЙТИ':'УВІЙТИ','СОЗДАТЬ АККАУНТ':'СТВОРИТИ АКАУНТ','ПРОФИЛЬ':'ПРОФІЛЬ','СМЕНИТЬ НИК':'ЗМІНИТИ НІК','Аватарка:':'Аватарка:','СВОЁ ФОТО':'СВОЄ ФОТО','Уровень':'Рівень','Очков навыков:':'Очок навичок:','СМЕНИТЬ АККАУНТ':'ЗМІНИТИ АКАУНТ','Здоровье':'Здоров’я','Скорость':'Швидкість','Выносливость':'Витривалість','Урон':'Шкода','Боезапас':'Боєзапас','Регенерация':'Регенерація','ИНВЕНТАРЬ':'ІНВЕНТАР','Кейс':'Кейс','КЕЙС':'КЕЙС','ОТКРЫТЬ':'ВІДКРИТИ','НАДЕТО':'ОДЯГНЕНО','ЭКИПИРОВАТЬ':'СПОРЯДИТИ','НАСТРОЙКИ И ПОМОЩЬ':'НАЛАШТУВАННЯ ТА ДОПОМОГА','Игра продолжается — напарник сражается.':'Гра триває — напарник б’ється.'};
+const RXT=[[/^Волна (\d+)$/,'Хвиля $1'],[/^ВОЛНА (\d+)$/,'ХВИЛЯ $1'],[/^\+(\d+) патронов$/,'+$1 набоїв'],[/^(\d+)G$/,'$1G'],[/^Уровень (\d+)(.*)$/,'Рівень $1$2'],[/^ВОЛНА (\d+)$/,'ХВИЛЯ $1']];
+let LANG='uk';
+function tr(k){if(LANG!=='uk')return k;if(DICT[k])return DICT[k];for(const[r,t]of RXT)if(r.test(k))return k.replace(r,t);return k}
+function trText(n){const p=n.parentNode;if(!p||/^(SCRIPT|STYLE|TEXTAREA)$/.test(p.nodeName))return;if(n._o===undefined)n._o=n.nodeValue;const k=n._o.trim();if(!k)return;const t=tr(k);if(t!==k||n.nodeValue!==n._o)n.nodeValue=n._o.replace(k,t)}
+function trAttr(e){for(const a of['placeholder','title']){if(!e.hasAttribute(a))continue;const k='_o'+a;if(e[k]===undefined)e[k]=e.getAttribute(a);e.setAttribute(a,tr(e[k]))}}
+function trNode(r){const w=D.createTreeWalker(r,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode())trText(n);if(r.querySelectorAll)r.querySelectorAll('[placeholder],[title]').forEach(trAttr)}
+const obs=new MutationObserver(ms=>{if(LANG==='uk')for(const m of ms)for(const a of m.addedNodes){if(a.nodeType===3)trText(a);else if(a.nodeType===1)trNode(a)}obs.takeRecords()});
+function applyLang(){D.documentElement.lang=LANG;trNode(D.body);obs.takeRecords()}
+
+// ---- настройки ----
+const SETD={lang:'uk',mus:50,sfx:50,diff:1,gq:1,sens:5};
+let SET=Object.assign({},SETD);try{Object.assign(SET,JSON.parse(localStorage.getItem('mk_set')||'{}'))}catch(e){}
+if(OPT)SET.gq=SET.gq||1;
+const saveSet=()=>{try{localStorage.setItem('mk_set',JSON.stringify(SET))}catch(e){}};
+const curGq=()=>OPT?0:(SET.gq||1);
+function ambInit(){if(AMB||!ac||!ac._real)return;try{const g=ac.createGain(),f=ac.createBiquadFilter(),o1=ac.createOscillator(),o2=ac.createOscillator(),l=ac.createOscillator(),lg=ac.createGain();f.type='lowpass';f.frequency.value=260;o1.type='sawtooth';o1.frequency.value=55;o2.type='triangle';o2.frequency.value=82.6;l.frequency.value=.07;lg.gain.value=90;
+ l.connect(lg);lg.connect(f.frequency);o1.connect(f);o2.connect(f);f.connect(g);g.connect(ac._real);o1.start();o2.start();l.start();AMB={g};ambVol()}catch(e){}}
+function ambVol(){if(AMB)AMB.g.gain.value=muted?0:MUSV*.06}
+function setMusic(v){MUSV=v;ambVol()}
+function setSfx(v){SFXV=v;if(ac&&ac._mg)ac._mg.gain.value=v*2}
+function setGQ(q){if(q>0)SET.gq=q;PRM=SET.gq===2?2:1.25;setOpt(q===0)}
+function applySet(relang){LANG=SET.lang==='ru'?'ru':'uk';setMusic(SET.mus/100);setSfx(SET.sfx/100);DH=[.75,1,1.35][SET.diff];DD=[.7,1,1.3][SET.diff];sens=SET.sens;
+ D.querySelectorAll('.sens').forEach(o=>o.value=sens);D.querySelectorAll('.vmus').forEach(o=>o.value=SET.mus);D.querySelectorAll('.vsfx').forEach(o=>o.value=SET.sfx);
+ $('vLang').textContent=SET.lang==='ru'?'ЯЗЫК: РУССКИЙ':'МОВА: УКРАЇНСЬКА';$('vDiff').textContent='СЛОЖНОСТЬ: '+['ЛЁГКАЯ','НОРМАЛЬНАЯ','ТЯЖЁЛАЯ'][SET.diff];uiGq();
+ if(relang)applyLang()}
+function uiGq(){$('vGq').textContent='ГРАФИКА: '+['НИЗКАЯ','СРЕДНЯЯ','ВЫСОКАЯ'][curGq()]}
+D.querySelectorAll('.vmus').forEach(x=>x.oninput=()=>{SET.mus=+x.value;applySet()});D.querySelectorAll('.vsfx').forEach(x=>x.oninput=()=>{SET.sfx=+x.value;applySet()});
+D.querySelectorAll('.sens').forEach(x=>{const f=x.oninput;x.oninput=e=>{f&&f(e);SET.sens=sens}});
+$('set').onclick=e=>{const b=e.target.closest('.ar');if(!b)return;const a=b.dataset.a,up=a.endsWith('+');
+ if(a.startsWith('lang')){SET.lang=SET.lang==='uk'?'ru':'uk';applySet(true);return}
+ if(a.startsWith('diff'))SET.diff=(SET.diff+(up?1:2))%3;else setGQ((curGq()+(up?1:2))%3);applySet()};
+$('setTabs').onclick=e=>{const b=e.target.closest('.tb');if(!b)return;D.querySelectorAll('#setTabs .tb').forEach(x=>x.classList.toggle('on',x===b));for(let i=0;i<4;i++)$('sp'+i).classList.toggle('on',i==b.dataset.t)};
+$('swFs').onchange=()=>{const el=D.documentElement;if($('swFs').checked){el.requestFullscreen&&el.requestFullscreen().catch(()=>{})}else if(D.fullscreenElement)D.exitFullscreen()};
+D.addEventListener('fullscreenchange',()=>{$('swFs').checked=!!D.fullscreenElement});
+function openSet(){show('menu',0);show('set',1);applySet()}
+$('helpb').onclick=openSet;$('setBack').onclick=()=>{saveSet();show('set',0);show('menu',1)};
+$('setApply').onclick=()=>{saveSet();show('set',0);show('menu',1);menuMsg('Настройки сохранены')};
+$('setReset').onclick=()=>{SET=Object.assign({},SETD);setGQ(1);applySet(true);saveSet()};
+
+// ---- профиль-карточка, деньги, продолжение ----
+function rankName(L){for(const[l,n]of[[25,'ВЕТЕРАН'],[18,'МАЙОР'],[14,'КАПИТАН'],[10,'ЛЕЙТЕНАНТ'],[7,'СЕРЖАНТ'],[5,'МЛ. СЕРЖАНТ'],[3,'ЕФРЕЙТОР'],[2,'РЯДОВОЙ'],[1,'НОВОБРАНЕЦ']])if(L>=l)return n}
+function uiCard(){if(!ACC)return;$('meRank').textContent=rankName(lvlOf(ACC.xp).L);$('meKills').textContent=ACC.tk||0;$('meMoney').textContent=ACC.g||0;
+ const bw=ACC.bw||0,c=$('cont');c.disabled=bw<2;c.innerHTML='ПРОДОЛЖИТЬ ИГРУ'+(bw>=2?'<small>ВОЛНА '+bw+'</small>':'')}
+function refreshWho(){if(!ACC)return;setAv($('meAv'),ACC);$('meNick').textContent=ACC.nick;$('meId').textContent=ACC.id;$('meLv').textContent='Уровень '+lvlOf(ACC.xp).L+(ptsLeft()>0?' · есть очки навыков!':'');if(UIOK)uiCard()}
+function earn(g,k){if(!ACC)return;ACC.g=(ACC.g||0)+g;ACC.tk=(ACC.tk||0)+(k||0);saveDB();if(UIOK)uiCard()}
+$('cont').onclick=()=>{if(!ACC||(ACC.bw||0)<2)return;mpLeave();CONTW=ACC.bw;startGame()};
+$('qb').onclick=()=>{fetch('/quit').catch(()=>{});setTimeout(()=>{try{window.close()}catch(e){}menuMsg('Закройте вкладку браузера')},400)};
+$('me').onclick=openProf;
+$('chAcc').onclick=()=>{show('set',0);show('help',0);logout()};
+
+// ---- одежда персонажа (скины рук в FPS) ----
+const OUTFITS=[{id:'std',n:'СТАНДАРТ',p:0,sl:null,gl:null,f:{shirt:'#4a5a3b',pants:'#3a4033',hat:'helmet',hc:'#3e4a30'}},
+ {id:'mil',n:'ВОЕННАЯ ФОРМА',p:1200,sl:0x6d7f50,gl:0x7a7a70,f:{shirt:'#5a6a3e',pants:'#4b5836',hat:'helmet',hc:'#4a5a34'}},
+ {id:'pol',n:'ПОЛИЦЕЙСКИЙ',p:1500,sl:0x2c3f6e,gl:0x505058,f:{shirt:'#27386a',pants:'#1c2542',hat:'cap',hc:'#1c2542'}},
+ {id:'loc',n:'МЕСТНЫЙ ЖИТЕЛЬ',p:2450,sl:0x7a5436,gl:0xffd2a8,f:{shirt:'#7a5436',pants:'#3b4a6b',hat:'none',hc:'#222'}}];
+let OF0=null;
+function applyOutfit(){const o=OUTFITS.find(x=>x.id===(ACC&&ACC.of))||OUTFITS[0];
+ if(!OF0)OF0={sm:slv.map,sc:slv.color.clone(),gc:glv.color.clone(),kc:glk.color.clone(),fab:zTex(64,64,415,(g,W,H,r)=>{g.fillStyle='#b9b9b2';g.fillRect(0,0,W,H);dots(g,W,H,r,220,.1)})};
+ const was=OPT;if(was){OPT=false;optPass(false)}
+ if(o.sl==null){slv.map=OF0.sm;slv.color.copy(OF0.sc);glv.color.copy(OF0.gc);glk.color.copy(OF0.kc)}
+ else{slv.map=OF0.fab;slv.color.setHex(o.sl);glv.color.setHex(o.gl);glk.color.setHex(o.gl)}
+ slv.needsUpdate=glv.needsUpdate=glk.needsUpdate=true;if(was){OPT=true;optPass(true)}}
+function drawFig(cv,f){const g=cv.getContext('2d'),W=cv.width,H=cv.height,cx=W/2,R=(x,y,w,h,c)=>{g.fillStyle=c;g.fillRect(x,y,w,h)};
+ const bg=g.createLinearGradient(0,0,0,H);bg.addColorStop(0,'#2b2e32');bg.addColorStop(1,'#15171a');g.fillStyle=bg;g.fillRect(0,0,W,H);
+ R(cx-30,150,26,92,f.pants);R(cx+4,150,26,92,f.pants);R(cx-34,240,32,16,'#16130f');R(cx+2,240,32,16,'#16130f');
+ R(cx-40,70,80,86,f.shirt);R(cx-60,74,20,82,f.shirt);R(cx+40,74,20,82,f.shirt);R(cx-58,154,16,16,'#c79a78');R(cx+42,154,16,16,'#c79a78');R(cx-40,148,80,9,'#2b2519');
+ R(cx-8,56,16,16,'#b68a6a');g.fillStyle='#c79a78';g.beginPath();g.arc(cx,46,19,0,6.3);g.fill();
+ if(f.hat==='helmet'){g.fillStyle=f.hc;g.beginPath();g.arc(cx,42,22,Math.PI,0);g.fill();R(cx-24,40,48,5,f.hc)}else if(f.hat==='cap'){R(cx-20,26,40,12,f.hc);R(cx-24,36,48,5,'#0e1420')}
+ g.fillStyle='rgba(0,0,0,.25)';g.fillRect(cx-40,70,5,86)}
+const shW=new Image();
+let SHT=0,SHPV='std';
+function drawPrev(){const cv=$('shFig');if(SHT===0){drawFig(cv,OUTFITS.find(x=>x.id===SHPV).f)}else{const g=cv.getContext('2d');g.fillStyle='#d7d9de';g.fillRect(0,0,cv.width,cv.height);const im=new Image();im.onload=()=>{const w=cv.width-16,h=im.height*w/im.width;g.drawImage(im,8,(cv.height-h)/2,w,h)};im.src=SHPV==='ak'?AKIMG:skinIcon(SKS.eq)}}
+function renderShopUI(){if(!ACC)return;const gs=(ACC.g||0)+'G';$('shG').textContent=gs;$('shG2').textContent=gs;D.querySelectorAll('#shT0,#shT1').forEach((b,i)=>b.classList.toggle('on',i===SHT));
+ if(SHT===0){const ow=ACC.ow||['std'];$('shList').innerHTML=OUTFITS.map(o=>{const own=ow.includes(o.id),sel=(ACC.of||'std')===o.id,can=(ACC.g||0)>=o.p;
+  return '<div class="li'+(sel?' on':!own&&!can?' lock':'')+'" data-id="'+o.id+'"><div><b>'+o.n+'</b>'+(sel?'<small>ACTIVE</small>':!own?'<small class="pr">'+o.p+'G</small>':'')+'</div><div class="rt">'+
+   (sel?'<span class="tag">ACTIVE</span><span class="ok">✓ ВЫБРАНО</span>':own?'<button class="mbt sm" data-act="sel">ВЫБРАТЬ</button>':'<span class="pr">'+o.p+'G</span>'+(can?'':'<span>🔒</span>')+'<button class="mbt sm" data-act="buy"'+(can?'':' disabled')+'>КУПИТЬ</button>')+'</div></div>'}).join('')}
+ else{const w=ACC.wp==='ak'?'ak':'sg';$('shList').innerHTML=[['sg','ДРОБОВИК','Мощный выстрел · 6 патронов'],['ak','АК-47','Автоматический огонь · магазин 30']].map(([id,n,d])=>'<div class="li'+(w===id?' on':'')+'" data-id="'+id+'"><div><b>'+n+'</b><small>'+d+'</small></div><div class="rt">'+(w===id?'<span class="tag">ACTIVE</span><span class="ok">✓ ВЫБРАНО</span>':'<button class="mbt sm" data-act="wsel">ВЫБРАТЬ</button>')+'</div></div>').join('')}
+ drawPrev()}
+function openShop(){if(!ACC)return;SHT=0;SHPV=ACC.of||'std';renderShopUI();show('menu',0);show('shop',1)}
+$('shT0').onclick=()=>{SHT=0;SHPV=ACC.of||'std';renderShopUI()};$('shT1').onclick=()=>{SHT=1;SHPV=ACC.wp==='ak'?'ak':'sg';renderShopUI()};
+$('shList').onclick=e=>{const li=e.target.closest('.li');if(!li||!ACC)return;const id=li.dataset.id,b=e.target.closest('button');
+ if(!b){SHPV=id;drawPrev();return}
+ if(b.dataset.act==='buy'){const o=OUTFITS.find(x=>x.id===id);if((ACC.g||0)>=o.p){ACC.g-=o.p;ACC.ow=(ACC.ow||['std']).concat(id);ACC.of=id;saveDB();applyOutfit();SHPV=id;renderShopUI();uiCard()}}
+ else if(b.dataset.act==='sel'){ACC.of=id;saveDB();applyOutfit();SHPV=id;renderShopUI()}
+ else if(b.dataset.act==='wsel'){ACC.wp=id;saveDB();SHPV=id;renderShopUI()}};
+$('shBack').onclick=()=>{show('shop',0);show('menu',1);uiCard()};
+$('shCases').onclick=()=>{setTab(0);renderInv();show('shop',0);show('skins',1)};
+$('skb').onclick=openShop;
+$('skback').onclick=()=>{show('skins',0);openShop()};
+
+// ---- мультиплеер: комнаты ----
+let ROOMS=[];
+async function pingInfo(base,ms){const t0=performance.now();try{const c=new AbortController(),t=setTimeout(()=>c.abort(),ms||900),r=await fetch(base+'/ping',{signal:c.signal});clearTimeout(t);const j=await r.json();if(j&&j.mk===1)return{info:j,ms:Math.round(performance.now()-t0)}}catch(e){}return null}
+function rememberRoom(a){try{const l=JSON.parse(localStorage.getItem('mk_rooms')||'[]').filter(x=>x!==a);l.unshift(a);localStorage.setItem('mk_rooms',JSON.stringify(l.slice(0,6)))}catch(e){}}
+function renderRooms(){const L=$('roomList');if(!ROOMS.length){L.innerHTML='<p class="s">Комнат пока нет. Нажмите «Найти игру» или введите адрес друга ниже.</p>';return}
+ L.innerHTML=ROOMS.map(r=>{const q=r.ms<60?3:r.ms<150?2:1;return '<div class="room" data-a="'+esc(r.addr)+'"><div><b>'+esc(r.name)+(r.lock?' 🔒':'')+'</b><small>'+esc(r.addr)+'</small></div><div class="rinfo"><span class="bars b'+q+'"><i></i><i></i><i></i></span><small>👤 '+(r.n==null?'?':r.n)+'/2 · '+r.ms+' мс</small></div></div>'}).join('')}
+function addRoom(a,info,ms){const r={addr:a,name:(info&&info.room)||a,n:info&&info.n!=null?info.n:null,lock:!!(info&&info.lock),ms},i=ROOMS.findIndex(x=>x.addr===a);if(i>=0)ROOMS[i]=r;else ROOMS.push(r);renderRooms()}
+async function loadRooms(){ROOMS=[];renderRooms();let l=[];try{l=JSON.parse(localStorage.getItem('mk_rooms')||'[]')}catch(e){}await Promise.all(l.map(async a=>{const r=await pingInfo('http://'+a,1200);if(r)addRoom(a,r.info,r.ms)}))}
+$('roomList').onclick=e=>{const d=e.target.closest('.room');if(d){rememberRoom(d.dataset.a);netConnect('http://'+d.dataset.a,$('joinPw').value)}};
+$('crFind').onclick=scanLan;
+$('crCreate').onclick=async()=>{const base=location.origin;if(!/^https?:$/.test(location.protocol)||!(await ping(base))){lobS('Создание комнаты работает в приложении (exe).');return}
+ const name=$('crName').value.trim()||(NK+' — комната'),pw=$('crPw').value;
+ try{await fetch(base+'/room',{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({name,pw})})}catch(e){}
+ if(NET.base!==base||!NET.id)netConnect(base);else showHost(true);lobS('Комната «'+name+'» создана'+(pw?' (с паролем)':'')+'. Отправьте адрес другу.')};
+
+// ---- старт ----
+UIOK=true;
+try{if(OPT)SET.gq=SET.gq||1;PRM=SET.gq===2?2:1.25}catch(e){}
+applySet(false);applyOutfit();refreshWho();applyLang();obs.observe(D.body,{childList:true,subtree:true});
 
 wk.visible=ws.visible=wa.visible=false;menuZ();requestAnimationFrame(loop);
 </script></body></html>
